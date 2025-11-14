@@ -1,0 +1,126 @@
+/* ====== Variables de color ====== */
+:root {
+  --color-primario: #eeee91;
+  --color-secundario: #7a97ff;
+  --color-fondo: #ffffff;
+  --color-texto: #000000;
+  --color-blanco: #ffffff;
+}
+
+/* ====== Estilos generales ====== */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* ====== Encabezado ====== */
+header {
+  background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+  text-align: center;
+  padding: 3rem 1rem;
+  border-radius: 0 0 50px 50px / 0 0 15px 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.3rem;
+}
+
+header .subtitle {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* ====== Navegación ====== */
+nav ul {
+  list-style: none;
+  padding: 0; 
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1.5rem;
+ 
+}
+
+nav a {
+ 
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* ====== Secciones ====== */
+.section {
+  background: var(--color-blanco);
+  margin: 3rem auto;
+  padding: 2rem;
+  max-width: 800px;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.4s ease;
+}
+
+.section:hover {
+  transform: translateY(-5px);
+}
+
+/* ====== Proyectos ====== */
+.proyecto {
+  background: linear-gradient(135deg, #e3f2fd, #fff);
+  padding: 1rem;
+  border-radius: 15px;
+  border-left: 6px solid var(--color-primario);
+}
+
+/* ====== Lista de intereses ====== */
+.intereses {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+}
+
+.intereses li {
+  background: var(--color-primario);
+  color: var(--color-texto);
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 5px 10px rgba(230, 181, 181, 0.2);
+  transition: 0.3s;
+}
+
+.intereses li:hover {
+  transform: scale(1.1);
+}
+
+/* ====== Contacto ====== */
+.contacto p {
+  background: #f0f0f0;
+  padding: 0.8rem;
+  border-radius: 10px;
+}
+
+/* ====== Footer ====== */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: var(--color-primario);
+  color: var(--color-texto);
+  border-radius: 25px 25px 0 0;
+  margin-top: 4rem;
+  font-size: 0.9rem;
+}
