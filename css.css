@@ -1,174 +1,265 @@
-/* ====== Variables de color ====== */
+/* ====== Variables ====== */
 :root {
-  --color-primario: #a3ff91;
-  --color-secundario: #60c4dd;
-  
+  --color-primario: #0c0c0c;
+  --color-acento: #575757;
+  --color-texto: #ffffff;
 
-  --color-blanco: #ffffff;
-  --color-texto: #000000;
+  --radius: 20px;
 }
 
-/* ====== Estilos generales ====== */
-
-
-        
+/* ===== Body ===== */
 body {
-  background-image: url('image.png');
-  background-repeat: repeat;
-  background-size: auto; /* o 200px según lo grande que lo quieras */
-  background-position: top left;
+  background-image: url('fondo.png');
+  background-size: cover;
+  background-attachment: fixed;
   font-family: "Poppins", sans-serif;
   margin: 0;
-  color: var(--color-texto);
-  line-height: 1.6;
 }
 
-/* ====== Encabezado ====== */
+/* ===== Header ===== */
 header {
-  background: linear-gradient(135deg, var(--color-primario), var(--color-secundario));
+  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
+  color: white;
   text-align: center;
-  padding: 3rem 1rem;
-  border-radius: 0 0 50px 50px / 0 0 15px 15px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 1.2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 0.3rem;
-}
-
-
-
-/* ====== Navegación ====== */
-/* Reset básico */
-nav ul {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  font-size: 2rem;
 }
 
-/* Menú general */
-nav {
-  background:var(--color-primario),var(--color-secundario);
-  padding: 10px 20px;
-}
-
+/* ===== Navegación ===== */
 nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
   display: flex;
-  gap: 20px;
   justify-content: center;
+  gap: 20px;
 }
 
 nav ul li a {
   text-decoration: none;
-  color: #333;
-  font-weight: bold;
+  color: white;
+  font-weight: 600;
   padding: 10px 20px;
-  border-radius: 10px;
-  transition: 0.3s;
+  border-radius: var(--radius);
+  transition:background 0.3s, color 0.3s;
 }
 
 nav ul li a:hover {
-  background: #eeeeee;
-  color: #1f1f1f;
+  background: rgba(255, 255, 255, 0.2);
 }
 
-/* ===== BOTÓN HAMBURGUESA ===== */
+/* ===== Botón Hamburguesa ===== */
 .menu-toggle {
   display: none;
-  font-size: 28px;
+  font-size: 30px;
   cursor: pointer;
-  padding: 10px 20px;
-  text-align: right;
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== Responsive Header ===== */
 @media (max-width: 768px) {
-
   .menu-toggle {
     display: block;
-    background:var(--color-primario),var(--color-secundario);
+    color: white;
   }
 
   nav ul {
     flex-direction: column;
-    text-align: center;
-    gap: 0;
-    display: none; /* Oculto inicialmente */
+    display: none;
+    padding: 1rem;
+    gap: 10px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 15px;
   }
 
   nav ul.active {
-    display: flex; /* Se muestra cuando el usuario toca el menú */
-  }
-
-  nav ul li a {
-    display: block;
-    padding: 15px;
+    display: flex;
   }
 }
 
-
-/* ====== Secciones ====== */
-.section {
-  background: var(--color-blanco);
+/* ===== Secciones ===== */
+.section, .tema {
+  background: white;
+  color: black;
   margin: 3rem auto;
   padding: 2rem;
-  max-width: 800px;
-  border-radius: 25px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  transition: 0.4s ease;
+  max-width: 900px;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 
-.section:hover {
+/* ===== Acerca de mí ===== */
+.acerca-contenido {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.acerca img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.acerca p {
+  text-align: justify;
+}
+
+/* --- Responsive Acerca de mí --- */
+@media (max-width: 768px) {
+  .acerca-contenido {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .acerca img {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* ===== Proyectos ===== */
+.proyectos-contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.proyecto {
+  background: linear-gradient(135deg, hsl(0, 0%, 56%), #ddd);
+  width: 20rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.proyecto:hover {
   transform: translateY(-5px);
 }
 
-/* ====== Proyectos ====== */
-.proyecto {
-  background: linear-gradient(135deg, #e3f2fd, #fff);
-  padding: 1rem;
-  border-radius: 15px;
-  border-left: 6px solid var(--color-primario);
+.proyecto img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+
 }
 
-/* ====== Lista de intereses ====== */
-.intereses {
+/* --- Proyectos responsive --- */
+@media (max-width: 500px) {
+  .proyecto {
+    width: 90%;
+  }
+}
+
+/* ===== Temas de interés ===== */
+.item {
+  margin-bottom: 20px;
+}
+
+.barra {
+  width: 100%;
+  background: #eee;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.barra div {
+  height: 3rem;
+  background: #131413;
+  color: #fff;
+  text-align: center;
+  line-height: 3rem;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* --- Tema responsive --- */
+@media (max-width: 600px) {
+  .barra div {
+    font-size: 15px;
+    height: 2.5rem;
+    line-height: 2.5rem;
+  }
+}
+
+/* ===== Contacto ===== */
+/* ===== FORMULARIO DE CONTACTO ===== */
+
+.contacto form {
   display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  list-style: none;
-  padding: 0;
+  flex-direction: column;
+  gap: 1.2rem;
 }
 
-.intereses li {
-  background: var(--color-primario);
-  color: var(--color-texto);
-  padding: 0.6rem 1.2rem;
-  border-radius: 9999px;
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
   font-weight: 600;
-  box-shadow: 0 5px 10px rgba(230, 181, 181, 0.2);
+  margin-bottom: 5px;
+}
+
+.campo input,
+.campo textarea {
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border 0.3s;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  border-color: var(--color-acento);
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Botón */
+.btn-enviar {
+  background: var(--color-acento);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
   transition: 0.3s;
 }
 
-.intereses li:hover {
-  transform: scale(1.1);
+.btn-enviar:hover {
+  background: rgba(0, 0, 0, 0.6);
 }
 
-/* ====== Contacto ====== */
-.contacto p {
-  background: #f0f0f0;
-  padding: 0.8rem;
-  border-radius: 10px;
+#respuesta {
+  margin-top: 1rem;
+  font-weight: bold;
+  text-align: center;
 }
 
-/* ====== Footer ====== */
+
+/* ===== Footer ===== */
 footer {
   text-align: center;
-  padding: 1rem;
-  background: var(--color-secundario);
-  color: var(--color-texto);
-  border-radius: 25px 25px 0 0;
-  margin-top: 4rem;
-  font-size: 0.9rem;
+  padding: 1.5rem;
+  margin-top: 3rem;
+  color: white;
+  background: var(--color-acento);
 }
